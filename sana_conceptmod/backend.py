@@ -23,7 +23,7 @@ class SanaBackend(Backend):
         self.device = str(require_cuda(device))
         self.resolution = resolution
         self.model_id = model_id
-        self.pipe = SanaPipeline.from_pretrained(model_id, torch_dtype=torch.bfloat16)
+        self.pipe = SanaPipeline.from_pretrained(model_id, dtype=torch.bfloat16)
         pin_modules(self.pipe, self.device)
         self.pipe.set_progress_bar_config(disable=True)
 
